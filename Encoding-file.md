@@ -1,6 +1,6 @@
 Encoding file contains the mapping from *content hashes* to *CDN (file) hashes*, and defines the compression layout for files.
 
-This binary file can be obtained from the CDN *data* URL, using the second encoding hash found in the build-config file. Example URL:
+This binary file can be obtained from the CDN *data* URL, using the second encoding hash found in the [build-config](NGDP#build-config) file. Example URL:
 
 > http://blzddist1-a.akamaihd.net/tpr/d3/data/1d/d1/1dd1cf5ae8b9fd3f6c14ad12bc8406a6
 
