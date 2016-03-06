@@ -46,4 +46,4 @@ Tags for all installed files can be found in the `.build.info` file as the `Tags
 
 > Windows EU? enUS speech?:Windows EU? enUS text?
 
-To get the list of required files, we need to combine (AND) masks for *Windows*, *EU*, *enUS* and *speech* tags (EU and speech tags are optional, and they are actually not present in the download file for Diablo III), then do the same for *Windows*+*EU*+*enUS*+*text*, and then add (OR) the two masks together.
+To get the list of required files, we need to combine (AND) masks for *Windows*, *EU*, *enUS* and *speech* tags (EU and speech tags are optional, and they are actually not present in the download file for Diablo III), then do the same for *Windows*+*EU*+*enUS*+*text*, and then add (OR) the two resulting masks together.
