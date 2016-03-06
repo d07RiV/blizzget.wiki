@@ -103,3 +103,80 @@ Here is a sample [cdn-config](http://blzddist1-a.akamaihd.net/tpr/d3/config/25/0
 
 `patch-archives` and `patch-archive-group` are the same hashes for patch data.
 
+### Build config
+
+A sample [build-config](http://blzddist1-a.akamaihd.net/tpr/d3/config/af/36/af3638124f30c66fa023535687a7467e) file:
+
+    # Build Configuration
+
+    root = 6b33ad763eaa584e5ec58d8ed14b22e5
+    download = 7003599b393ed655d2a6ad3a6ba9b316
+    install = 60a2c130895abd7ee6599c59c62bb88b
+    encoding = b413a998fe69c032eebc03b3a434a07d 1dd1cf5ae8b9fd3f6c14ad12bc8406a6
+    encoding-size = 38386464 38386624
+    build-branch = 2_4_1
+    build-comments = Full PC Public Build - 2_4_1 PTR (RC1)
+    build-creator = jahughes
+    build-name = 35989_Win32_2_4_1_ptr
+    build-playbuild-installer = ngdptool_casc2
+    build-product = Diablo3
+    build-uid = d3t
+    patch = 77f5e97ddfd322d04611c4512330fe8b
+    patch-size = 41861519
+    patch-config = 6e2f2d7e0fc0baa700a87aa40571f49e
+
+This file contains the general build information, along with hashes used for obtaining patch or full build files.
+
+All data files are addressed by two hashes - a *content hash* (MD5 of the uncompressed file), and a *CDN hash* (MD5 of some header, perhaps). The CDN hash is used to download files from the CDN (and is listed in archive indices for smaller files), and address files in the `/data` folder of the local CASC storage. Content hash can be converted to CDN hash by using the [Encoding](/Encoding) file.
+
+Build configuration lists the *content hashes* for four special files in the archive - the [root](/Root), [download](/Download), [install](/Install) and [encoding](/Encoding). It also lists the CDN hash for the encoding file, since it cannot be obtained otherwise. The rest of the CDN hashes can only be obtained after downloading and decoding the encoding file.
+
+The `encoding-size` field lists the size for *uncompressed* and *compressed* encoding file (yes, the uncompressed file is actually smaller most of the time, because only one small portion of it is actually compressed).
+
+## BLTE Containers
+
+All files downloaded from `/data` URLs come in BLTE containers, which serve as the primary (and only) method of compression used in the CASC system.
+
+These containers consist of the following sections:
+
+* BLTE header
+* Chunk information (optional)
+* Data chunks
+
+* **Header**:
+**Offset** | **Type** | **Name** | **Description**
+--- | --- | --- | ---
+0x00 | char[4] | Signature | "BLTE"
+0x04 | uint32 [BE] | HeaderSize | Size of BLTE header + chunk information, or 0 for one-block file (big endian)
+
+* **Chunk information**
+Only present if `HeaderSize` is not zero.
+**Offset** | **Type** | **Name** | **Description**
+--- | --- | --- | ---
+0x00 | uint16 [BE] | Flags | Unknown flags
+0x02 | uint16 [BE] | ChunkCount | Number of compressed chunks
+0x04 | ChunkInfoEntry[ChunkCount] | Chunks | Chunk information
+
+* **ChunkInfoEntry**
+**Offset** | **Type** | **Name** | **Description**
+--- | --- | --- | ---
+0x00 | uint32 [BE] | CompressedSize | Size of the compressed chunk (including the compression type byte)
+0x04 | uint32 [BE] | DecompressedSize | Size of the decompressed chunk
+0x08 | char[16] | Checksum | MD5 of the compressed chunk (including the compression type byte)
+
+* **Chunk**
+If HeaderSize is zero, only one chunk is present. Otherwise, ChunkCount chuns are present, their sizes are listed in ChunkInfoEntry structures.
+**Offset** | **Type** | **Name** | **Description**
+--- | --- | --- | ---
+0x00 | char | EncodingType | Known values: N, Z, F, E
+0x01 | char[CompressedSize - 1] | Data | Encoded data
+
+**Encoding types:**
+
+* N: Plain (uncompressed) data.
+* Z: Zlib deflated data.
+* F: Recursively encoded BLTE data.
+* E: Encrypted data.
+
+In order to download the game data, we will only need to decode the encoding, download and install files, which only use N and Z encoding modes. For an explanation of the other modes, visit [wowdev Wiki](http://wowdev.wiki/CASC) or browse the [CascLib sources](https://github.com/ladislav-zezula/CascLib/).
+
