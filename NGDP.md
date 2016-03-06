@@ -147,7 +147,7 @@ Each archive consists of two files - the data file (downloaded from a regular da
 
 The index file consists of zero-padded 4096 byte blocks, each filled with IndexEntries of 24 bytes each. After the last block there can be some additional data of unknown format (possibly some checksums?). One should stop parsing the file after the first incomplete block, to avoid confusing the additional data with further index entries.
 
-* **IndexEntry**
+* **IndexEntry** (24 bytes)
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
