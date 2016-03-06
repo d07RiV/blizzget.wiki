@@ -80,3 +80,17 @@ Consists of `SizeB` zero-padded blocks of 4096 bytes each, filled with the follo
 * **Encoding file layout string**
 
 [Layout string](#layout-string) describing the encoding file itself.
+
+### Key table
+
+The key table defines the mapping from content hashes to CDN hashes. The entries within the file are sorted by the hash, which allows searching for them using two binary searches if one doesn't wish to create a secondary hash structure.
+
+Each file can theoretically have multiple CDN keys, but it is rarely observed in practice.
+
+### Layout table
+
+Layout table can be used to find the compressed size and compression layout of individual files by their CDN key.
+
+## Layout string
+
+Layout strings describe the chunks into which the file is broken down in BLTE containers. This information is only necessary to compress the files, as BLTE containers contain sufficient information to decompress files without having to parse these strings. A description of the string format can be found on [wowdev Wiki](http://wowdev.wiki/CASC#Encoding).
