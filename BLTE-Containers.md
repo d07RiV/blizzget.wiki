@@ -21,7 +21,7 @@ Only present if `HeaderSize` is not zero.
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
-0x00 | uint16 [BE] | Flags | Unknown flags
+0x00 | uint16 | Flags | Unknown flags
 0x02 | uint16 [BE] | ChunkCount | Number of compressed chunks
 0x04 | ChunkInfoEntry[ChunkCount] | Chunks | Chunk information
 
