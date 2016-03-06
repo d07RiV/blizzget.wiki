@@ -36,7 +36,7 @@ Global configuration files can be obtained from the following URLs (where Progra
 
 ### Configuration file format
 
-All global configuration files share the same table format. Here is an example of a `/cdns` file:
+All global configuration files share the same table format. Here is an example of a [/cdns](http://us.patch.battle.net:1119/d3t/cdns) file:
 
     Name!STRING:0|Path!STRING:0|Hosts!STRING:0
     us|tpr/d3|blzddist1-a.akamaihd.net blzddist2-a.akamaihd.net
@@ -64,3 +64,15 @@ Known *type*s include:
 An example URL:
 
 > http://blzddist1-a.akamaihd.net/tpr/d3/data/5a/6b/5a6b94ec102ce72e917f7284232ba6bb
+
+### Versions table
+
+The `/versions` table contains the current build config and CDN config hashes per region, along with build ID and version strings. An example file (http://us.patch.battle.net:1119/d3t/versions):
+
+    Region!STRING:0|BuildConfig!HEX:16|CDNConfig!HEX:16|BuildId!DEC:4|VersionsName!String:0
+    us|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
+    xx|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
+    eu|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
+    kr|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
+    cn|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
+    tw|e583b35f5a4de27d3b35cf484b439ee7|2505e067a5ef12d869fcaf406e5e6360|35056|2.4.0.35056
