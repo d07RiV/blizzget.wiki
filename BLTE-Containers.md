@@ -49,4 +49,4 @@ If `HeaderSize` is zero, only one chunk is present. Otherwise, `ChunkCount` chun
 * F: Recursively encoded BLTE data.
 * E: Encrypted data.
 
-In order to download the game data, we will only need to decode the encoding, download and install files, which only use N and Z encoding modes. For an explanation of the other modes, visit [wowdev Wiki](http://wowdev.wiki/CASC) or browse the [CascLib sources](https://github.com/ladislav-zezula/CascLib/).
+In order to download the game data, we will only need to decode the encoding, download and install files, which only use N and Z encoding modes. For an explanation of the other modes, visit [wowdev Wiki](http://wowdev.wiki/CASC#BLTE_encoded_files) or browse the [CascLib sources](https://github.com/ladislav-zezula/CascLib/).
