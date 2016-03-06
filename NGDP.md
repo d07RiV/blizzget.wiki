@@ -97,4 +97,4 @@ Here is a sample [cdn-config](http://blzddist1-a.akamaihd.net/tpr/d3/config/25/0
 
 `builds` line lists the build-config hashes for game builds available for download. The current build should be somewhere among these values, but it will also often contain unreleased builds available for download.
 
-`archives` line lists the archive hashes containing bundled small files (usually under 2MB) - see the [Archives](#Versions table) section.
+`archives` line lists the archive hashes containing bundled small files (usually under 2MB) - see the [Archives](#versions-table) section.
