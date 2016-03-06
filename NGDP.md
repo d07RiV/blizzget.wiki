@@ -34,7 +34,7 @@ Global configuration files can be obtained from the following URLs (where Progra
 * http://us.patch.battle.net:1119/(ProgramCode)/cdns - table of domains and paths containing game data, per region
 * http://us.patch.battle.net:1119/(ProgramCode)/versions - table of current game versions and CDN configs per region
 
-#### Configuration file format
+### Configuration file format
 
 All global configuration files share the same table format. Here is an example of a `/cdns` file:
 
@@ -44,3 +44,23 @@ All global configuration files share the same table format. Here is an example o
     kr|tpr/d3|blzddistkr1-a.akamaihd.net blizzard.nefficient.co.kr blzddist1-a.akamaihd.net
     tw|tpr/d3|blzddist1-a.akamaihd.net blzddist2-a.akamaihd.net
     cn|tpr/d3|client01.pdl.wow.battlenet.com.cn client02.pdl.wow.battlenet.com.cn client03.pdl.wow.battlenet.com.cn client04.pdl.wow.battlenet.com.cn blzddist1-a.akamaihd.net
+
+The first line describes the column names and formats, and can be ignored as it is always the same for a given file. The rest of the lines cointain table data, separated by vertical bars.
+
+### CDNS table
+
+`/cdns` file (example above) lists available domains per region, and the download paths for the rest of configuration files and data. All files are accessed by a 16-byte MD5 hash, formatted as a 32-character hex string. The download URLs are formatted as follows:
+
+> http://*host*/*path*/*type*/*first-byte*/*second-byte*/*full-hash*
+
+Where *host* and *path* are taken from the `/cdns` table, and *first-byte* and *second-byte* repeat the first two and second two characters of the hash string.
+
+Known *type*s include:
+
+* `config` - contains build config, CDN config and patch config files
+* `data` - contains game data files; smaller files are bundled together in archives
+* `patch` - contains patch data
+
+An example URL:
+
+> http://blzddist1-a.akamaihd.net/tpr/d3/data/5a/6b/5a6b94ec102ce72e917f7284232ba6bb
