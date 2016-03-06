@@ -139,10 +139,11 @@ All files downloaded from `/data` URLs come in BLTE containers, which serve as t
 
 These containers consist of the following sections:
 
-* BLTE header
+* Header
 * Chunk information (optional)
-* Data chunks
+* Chunks
 
+Data structures:
 
 * **Header**:
 
