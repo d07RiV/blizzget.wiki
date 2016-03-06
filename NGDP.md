@@ -134,3 +134,7 @@ All data files are addressed by two hashes - a *content hash* (MD5 of the uncomp
 Build configuration lists the *content hashes* for four special files in the archive - the [root](Root), [download](Download), [install](Install) and [encoding](Encoding). It also lists the CDN hash for the encoding file, since it cannot be obtained otherwise. The rest of the CDN hashes can only be obtained after downloading and decoding the encoding file.
 
 The `encoding-size` field lists the size for *uncompressed* and *compressed* encoding file (yes, the uncompressed file is actually smaller most of the time, because only one small portion of it is actually compressed).
+
+## Data files
+
+All files from the `/data` URLs are compressed in [BLTE](BLTE Containers) containers.
