@@ -1,5 +1,7 @@
 NGDP (Next Generation Download Protocol) is a new content distribution system introduced together with CASC.
 
+## Supported games
+
 The system provides configuration and data files for all recent Blizzard games, including the following ([source](http://wowdev.wiki/CASC)):
 
 **Code** | **Description**
