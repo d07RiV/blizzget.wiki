@@ -137,4 +137,20 @@ The `encoding-size` field lists the size for *uncompressed* and *compressed* enc
 
 ## Data files
 
-All files from the `/data` URLs are compressed in [BLTE](BLTE Containers) containers.
+All files from the `/data` URLs (except .index files) are encoded in [BLTE](BLTE Containers) containers. Key files and most larger files can be downloaded individually, while most smaller files can only be downloaded as part of an archive file.
+
+### Data archives
+
+Files below 2MB are typically packaged in archive files. `archives` field in [CDN config](#cdn-config) contains the list of available archives.
+
+Each archive consists of two files - the data file (downloaded from a regular data URL), and the index file (obtained by appending `.index` to the data file URL). The data file is simply a bunch of individual file BLTE containers concatenated together, forming a large file (up to 256MB).
+
+The index file consists of 4096 byte blocks, each filled with IndexEntries of 24 bytes each. After the last block there can be some additional data of unknown format (possibly some checksums?). One should stop parsing the file after the first incomplete block, to avoid confusing the additional data with further index entries.
+
+* **IndexEntry**
+
+**Offset** | **Type** | **Name** | **Description**
+--- | --- | --- | ---
+0x00 | char[16] | Hash | CDN hash of the file
+0x10 | uint32 [BE] | Size | Compressed size of the file
+0x14 | uint32 [BE] | Offset | File position inside the archive
