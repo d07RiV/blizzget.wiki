@@ -153,6 +153,7 @@ Data structures:
 0x04 | uint32 [BE] | HeaderSize | Size of BLTE header + chunk information, or 0 for one-block file (big endian)
 
 * **Chunk information**
+
 Only present if `HeaderSize` is not zero.
 
 **Offset** | **Type** | **Name** | **Description**
@@ -170,6 +171,7 @@ Only present if `HeaderSize` is not zero.
 0x08 | char[16] | Checksum | MD5 of the compressed chunk (including the compression type byte)
 
 * **Chunk**
+
 If HeaderSize is zero, only one chunk is present. Otherwise, ChunkCount chuns are present, their sizes are listed in ChunkInfoEntry structures.
 
 **Offset** | **Type** | **Name** | **Description**
