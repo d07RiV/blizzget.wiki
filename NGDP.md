@@ -1,0 +1,1 @@
+NGDP (Next Generation Download Protocol) is a new content distribution system introduced together with CASC.
