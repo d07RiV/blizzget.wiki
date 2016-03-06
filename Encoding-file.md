@@ -93,4 +93,4 @@ Layout table can be used to find the compressed size and compression layout of i
 
 ### Layout string
 
-Layout strings describe the chunks into which the file is broken down in BLTE containers. This information is only necessary to compress the files, as BLTE containers contain sufficient information to decompress files without having to parse these strings. A description of the string format can be found on [wowdev Wiki](http://wowdev.wiki/CASC#Encoding).
+Layout strings describe the chunks into which the file is broken down in BLTE containers. This information is only necessary to compress the files, as BLTE containers contain sufficient information to decompress files without having to parse these strings. A description of the string format can be found on [wowdev Wiki](http://wowdev.wiki/CASC#String_blocks).
