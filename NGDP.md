@@ -129,9 +129,9 @@ A sample [build-config](http://blzddist1-a.akamaihd.net/tpr/d3/config/af/36/af36
 
 This file contains the general build information, along with hashes used for obtaining patch or full build files.
 
-All data files are addressed by two hashes - a *content hash* (MD5 of the uncompressed file), and a *CDN hash* (MD5 of some header, perhaps). The CDN hash is used to download files from the CDN (and is listed in archive indices for smaller files), and address files in the `/data` folder of the local CASC storage. Content hash can be converted to CDN hash by using the [Encoding](Encoding) file.
+All data files are addressed by two hashes - a *content hash* (MD5 of the uncompressed file), and a *CDN hash* (MD5 of some header, perhaps). The CDN hash is used to download files from the CDN (and is listed in archive indices for smaller files), and address files in the `/data` folder of the local CASC storage. Content hash can be converted to CDN hash by using the [Encoding](Encoding file) file.
 
-Build configuration lists the *content hashes* for four special files in the archive - the [root](Root), [download](Download), [install](Install) and [encoding](Encoding). It also lists the CDN hash for the encoding file, since it cannot be obtained otherwise. The rest of the CDN hashes can only be obtained after downloading and decoding the encoding file.
+Build configuration lists the *content hashes* for four special files in the archive - the [root](Root file), [download](Download file), [install](Install file) and [encoding](Encoding file). It also lists the CDN hash for the encoding file, since it cannot be obtained otherwise. The rest of the CDN hashes can only be obtained after downloading and decoding the encoding file.
 
 The `encoding-size` field lists the size for *uncompressed* and *compressed* encoding file (yes, the uncompressed file is actually smaller most of the time, because only one small portion of it is actually compressed).
 
