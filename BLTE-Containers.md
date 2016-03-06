@@ -8,14 +8,14 @@ These containers consist of the following sections:
 
 Data structures:
 
-* **Header**:
+* **Header** (8 bytes)
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | char[4] | Signature | "BLTE"
 0x04 | uint32 [BE] | HeaderSize | Size of BLTE header + chunk information, or 0 for one-block file (big endian)
 
-* **Chunk information**
+* **Chunk information** (variable size)
 
 Only present if `HeaderSize` is not zero.
 
@@ -25,7 +25,7 @@ Only present if `HeaderSize` is not zero.
 0x02 | uint16 [BE] | ChunkCount | Number of compressed chunks
 0x04 | ChunkInfoEntry[ChunkCount] | Chunks | Chunk information
 
-* **ChunkInfoEntry**
+* **ChunkInfoEntry** (24 bytes)
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
@@ -33,7 +33,7 @@ Only present if `HeaderSize` is not zero.
 0x04 | uint32 [BE] | DecompressedSize | Size of the decompressed chunk
 0x08 | char[16] | Checksum | MD5 of the compressed chunk (including the compression type byte)
 
-* **Chunk**
+* **Chunk** (variable size)
 
 If `HeaderSize` is zero, only one chunk is present. Otherwise, `ChunkCount` chunks are present, their sizes are listed in `ChunkInfoEntry` structures.
 
