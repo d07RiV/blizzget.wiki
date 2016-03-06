@@ -18,7 +18,7 @@ Encoding files have the following structure:
 
 ### Data structures
 
-* **Header**
+* **Header** (22 bytes)
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
@@ -37,7 +37,7 @@ Encoding files have the following structure:
 
 Consists of a list of null-terminated strings describing the possible file compression layouts - see [Layout string](#layout-string).
 
-* **Key table index**
+* **Key table index** (32 bytes, array)
 
 Consists of `SizeA` entries of the following format:
 
@@ -46,7 +46,7 @@ Consists of `SizeA` entries of the following format:
 0x00 | char[16] | FirstHash | Hash of the first file in the entry
 0x10 | char[16] | EntryHash | MD5 checksum of the entire entry
 
-* **Key table entries**
+* **Key table entries** (variable size, padded array)
 
 Consists of `SizeA` zero-padded blocks of 4096 bytes each, filled with the following (variable size) entries:
 
@@ -57,7 +57,7 @@ Consists of `SizeA` zero-padded blocks of 4096 bytes each, filled with the follo
 0x06 | char[16] | Hash | Content hash of the file
 0x16 | char[KeyCount][16] | Keys | Array of file CDN keys
 
-* **Layout table index**
+* **Layout table index** (32 bytes, array)
 
 Consists of `SizeB` entries of the following format:
 
@@ -66,7 +66,7 @@ Consists of `SizeB` entries of the following format:
 0x00 | char[16] | FirstKey | Key of the first file in the entry
 0x10 | char[16] | EntryHash | MD5 checksum of the entire entry
 
-* **Layout table entries**
+* **Layout table entries** (25 bytes, padded array)
 
 Consists of `SizeB` zero-padded blocks of 4096 bytes each, filled with the following entries:
 
