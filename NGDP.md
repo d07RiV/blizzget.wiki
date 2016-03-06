@@ -144,6 +144,7 @@ These containers consist of the following sections:
 * Data chunks
 
 * **Header**:
+
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | char[4] | Signature | "BLTE"
@@ -151,6 +152,7 @@ These containers consist of the following sections:
 
 * **Chunk information**
 Only present if `HeaderSize` is not zero.
+
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | uint16 [BE] | Flags | Unknown flags
@@ -158,6 +160,7 @@ Only present if `HeaderSize` is not zero.
 0x04 | ChunkInfoEntry[ChunkCount] | Chunks | Chunk information
 
 * **ChunkInfoEntry**
+
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | uint32 [BE] | CompressedSize | Size of the compressed chunk (including the compression type byte)
@@ -166,6 +169,7 @@ Only present if `HeaderSize` is not zero.
 
 * **Chunk**
 If HeaderSize is zero, only one chunk is present. Otherwise, ChunkCount chuns are present, their sizes are listed in ChunkInfoEntry structures.
+
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | char | EncodingType | Known values: N, Z, F, E
