@@ -172,7 +172,7 @@ Only present if `HeaderSize` is not zero.
 
 * **Chunk**
 
-If HeaderSize is zero, only one chunk is present. Otherwise, ChunkCount chuns are present, their sizes are listed in ChunkInfoEntry structures.
+If `HeaderSize` is zero, only one chunk is present. Otherwise, `ChunkCount` chunks are present, their sizes are listed in `ChunkInfoEntry` structures.
 
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
