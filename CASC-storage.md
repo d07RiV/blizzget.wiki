@@ -67,6 +67,7 @@ The file is structured as follows:
 The number of entries in each index file varies from game to game. In Diablo III, the index file sizes are always 0xA0000. The additional data seems to contain some information linking the different versions of the same index file, and can be safely filled with zeroes. The two block headers describe the index header and the list of index entries, correspondingly.
 
 * **Block header** (8 bytes)
+
 **Offset** | **Type** | **Name** | **Description**
 --- | --- | --- | ---
 0x00 | uint32 [LE] | BlockSize | Number of data bytes following the block header
